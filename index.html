@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: white;
+        padding: 40px 20px;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    p {
+        font-size: 20px;
+        line-height: 1.6;
+    }
+
+    button {
+        background-color: white;
+        color: #e91e63;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background-color: #ffe4ec;
+        transform: scale(1.05);
+    }
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.galeria img {
+    width: 220px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid white;
+    box-sizing: border-box;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+.boton-recuerdos {
+    background: #22050b;
+    color: white;
+    border: 3px solid white;
+    padding: 18px 30px;
+    font-size: 22px;
+    border-radius: 35px;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.boton-recuerdos:hover {
+    background: #4eb8f6;
+    transform: scale(1.05);
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+.pantalla-bienvenida {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #79eefe, #7bddf6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+/* CONTENIDO ROMÁNTICO */
+
+.contenido-bienvenida {
+    text-align: center;
+    color: white;
+    max-width: 600px;
+    padding: 30px;
+}
+
+.contenido-bienvenida h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.contenido-bienvenida h2 {
+    font-size: 27px;
+}
+
+.contenido-bienvenida p {
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+/* ANIMACIÓN SUAVE */
+
+@keyframes aparecerBienvenida {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.contenido-bienvenida {
+    animation: aparecerBienvenida 1.5s ease;
+}
+
+/* BOTÓN CELESTE DE BIENVENIDA */
+
+.boton-entrada {
+    background: linear-gradient(45deg, #f39dc9, #fea4eb);
+    color: white;
+    border: 3px solid white;
+    padding: 20px 35px;
+    font-size: 22px;
+    border-radius: 40px;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+/* CUANDO PASAMOS EL MOUSE SOBRE EL BOTÓN */
+
+.boton-entrada:hover {
+    background: linear-gradient(45deg, #07131a, #031e27);
+    transform: scale(1.08);
+}
+
+/* CUANDO PRESIONAMOS EL BOTÓN */
+
+.boton-entrada:active {
+    background: #0c4793;
+    transform: scale(0.95);
+}
+
+
+/* Ventana de las razones de amor */
+
+.fondo-razones {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+/* Tarjeta romantica */
+
+.tarjeta-razones {
+    background-color: #ff80ab;
+    color: white;
+    width: 80%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 20px;
+    border: 3px solid white;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Texto de las dedicatorias */
+
+#textoRazon {
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Botones de la tarjeta */
+
+.tarjeta-razones button {
+    margin: 10px;
+    padding: 12px 20px;
+    font-size: 17px;
+}
+
+/* SECCION DE DEDICATORIAS */
+
+.seccion-dedicatorias {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.seccion-dedicatorias h2 {
+    font-size: 28px;
+    color: white;
+}
+
+.seccion-dedicatorias p {
+    font-size: 20px;
+    color: white;
+}
+
+/* FONDO OSCURO */
+
+.fondo-razones {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TARJETA DE AMOR */
+
+.tarjeta-razones {
+    background: linear-gradient(135deg, #186594, #1c5d91);
+    color: white;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    border: 3px solid white;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.tarjeta-razones h2 {
+    font-size: 25px;
+}
+
+#textoRazon {
+    font-size: 23px;
+    line-height: 1.6;
+    margin: 30px 0;
+}
+
+.tarjeta-razones button {
+    margin: 8px;
+    font-size: 17px;
+}
+
+
+/* Fondo de la ventana */
+
+.fondo-razones {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Contenedor */
+
+.contenido-corazon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+
+/* Corazon romantico */
+
+.corazon-amor {
+    width: min(85vw, 340px);
+    height: min(85vw, 340px);
+    background: #ff1744;
+    clip-path: path("M 170 310 C 140 280 10 180 10 100 C 10 20 110 0 170 75 C 230 0 330 20 330 100 C 330 180 200 280 170 310 Z");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: latido 2s infinite;
+    position: relative;
+}
+
+/* Texto dentro del corazon */
+
+.texto-corazon {
+    color: white;
+    text-align: center;
+    width: 65%;
+    margin-top: -25px;
+}
+
+.texto-corazon h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#textoRazon {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Animacion de latido */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* Botones debajo del corazon */
+
+.botones-corazon {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* FONDO DEL VISOR */
+
+.visor-fotos {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 4000;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* CONTENIDO DEL VISOR */
+.contenido-visor {
+    position: relative;
+    background: linear-gradient(135deg, #48cae4, #90e0ef);
+    padding: 30px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    color: #023e8a;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* FOTOGRAFIA GRANDE */
+
+#fotoGrande {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 15px;
+    border: none;
+    box-sizing: border-box;
+}
+
+/* DEDICATORIA */
+
+#dedicatoriaFoto {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+/* BOTON CERRAR */
+
+.cerrar-foto {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e91e63;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 22px;
+    padding: 0;
+}
+
+/* BOTONES ANTERIOR Y SIGUIENTE */
+
+.controles-fotos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* INDICAR QUE LAS FOTOS SE PUEDEN TOCAR */
+
+.galeria img {
+    cursor: pointer;
+}
+
+
+/* SEPARACION ENTRE FOTOS Y CANCIONES */
+
+.titulo-canciones {
+    margin-top: 100px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.titulo-canciones h2 {
+    font-size: 30px;
+    color: white;
+}
+
+.titulo-canciones p {
+    font-size: 20px;
+    color: white;
+    margin-top: 15px;
+}
+
+/* SECCION NUESTRO FUTURO */
+
+.seccion-futuro {
+    text-align: center;
+    margin: 80px auto;
+    padding: 20px;
+    max-width: 700px;
+}
+
+.seccion-futuro h2 {
+    font-size: 30px;
+    color: white;
+}
+
+.seccion-futuro p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* FONDO DE LA VENTANA */
+
+.fondo-futuro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TARJETA PRINCIPAL */
+
+.tarjeta-futuro {
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    color: white;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+/* CADA SUEÑO */
+
+.sueno {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.sueno h3 {
+    color: #fff5c2;
+    font-size: 23px;
+}
+
+.sueno p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* MENSAJE FINAL */
+
+.mensaje-final-futuro {
+    font-size: 21px;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+/* SECCION DEL REGALO */
+
+.seccion-regalo {
+    text-align: center;
+    margin: 80px auto;
+    padding: 20px;
+    max-width: 700px;
+}
+
+/* FONDO DE LA VENTANA */
+
+.fondo-regalo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 6000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TARJETA DEL REGALO */
+
+.tarjeta-regalo {
+    background: linear-gradient(135deg, #c77dff, #ff8fab);
+    color: white;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* CAJITA DE REGALO */
+
+.caja-regalo {
+    display: block;
+    margin: 25px auto;
+    font-size: 100px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.caja-regalo:hover {
+    transform: scale(1.15);
+}
+
+/* MENSAJE SECRETO */
+
+#mensajeRegalo {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+#mensajeRegalo h2 {
+    font-size: 28px;
+}
+
+/* SECCION DE LA ROSA */
+
+.seccion-rosa {
+    text-align: center;
+    margin: 80px auto;
+    padding: 20px;
+    max-width: 700px;
+}
+
+.seccion-rosa h2 {
+    font-size: 30px;
+    color: white;
+}
+
+.seccion-rosa p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* FONDO DE LA VENTANA */
+
+.fondo-rosa {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 7000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TARJETA DE LA ROSA */
+
+.tarjeta-rosa {
+    background: linear-gradient(135deg, #800020, #c9184a);
+    color: white;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* ROSA INTERACTIVA */
+
+.rosa-virtual {
+    display: block;
+    margin: 25px auto;
+    font-size: 110px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.rosa-virtual:hover {
+    transform: scale(1.15);
+}
+
+/* MENSAJE ROMANTICO */
+
+#mensajeRosa {
+    font-size: 19px;
+    line-height: 1.7;
+    animation: aparecerRosa 0.6s ease;
+}
+
+#mensajeRosa h2 {
+    font-size: 26px;
+}
+
+/* ANIMACION */
+
+@keyframes aparecerRosa {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECCION DE NUESTRA BODA */
+
+.seccion-boda {
+    text-align: center;
+    margin: 80px auto;
+    padding: 20px;
+    max-width: 700px;
+}
+
+.seccion-boda h2 {
+    font-size: 30px;
+    color: white;
+}
+
+/* FONDO DE LA VENTANA */
+
+.fondo-boda {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 8000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* TARJETA DE LA BODA */
+
+.tarjeta-boda {
+    background: linear-gradient(135deg, #ffb6c1, #d4af37);
+    color: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* CONTADOR */
+
+.contador-boda {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 30px 0;
+}
+
+/* CUADROS DEL TIEMPO */
+
+.tiempo-boda {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 15px;
+    padding: 15px 5px;
+    min-width: 0;
+}
+
+.tiempo-boda span {
+    display: block;
+    font-size: clamp(20px, 5vw, 36px);
+    font-weight: bold;
+}
+
+.tiempo-boda p {
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+/* DEDICATORIA */
+
+#mensajeBoda {
+    font-size: 20px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* ADAPTACION A CELULARES */
+
+@media (max-width: 480px) {
+
+    .contador-boda {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tarjeta-boda {
+        padding: 20px;
+    }
+}
+
+/* ADAPTAR NUESTRA PAGINA A CELULARES */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    /* Botones principales */
+
+    .boton-recuerdos {
+        max-width: 100%;
+        font-size: 17px;
+        padding: 15px 20px;
+        box-sizing: border-box;
+    }
+
+    /* Galeria de fotografias */
+
+    .galeria {
+        gap: 15px;
+    }
+
+    .galeria img {
+        width: min(100%, 280px);
+        height: 300px;
+    }
+
+    /* Playlist */
+
+    .playlist {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .playlist button {
+        width: 90%;
+        max-width: 350px;
+    }
+
+    /* Pantalla de bienvenida */
+
+    .contenido-bienvenida {
+        padding: 15px;
+    }
+
+    .contenido-bienvenida h1 {
+        font-size: 29px;
+    }
+
+    .contenido-bienvenida p {
+        font-size: 17px;
+    }
+
+    /* Ventanas romanticas */
+
+    .tarjeta-regalo,
+    .tarjeta-rosa,
+    .tarjeta-futuro,
+    .tarjeta-boda,
+    .contenido-visor {
+        padding: 20px;
+        width: 100%;
+    }
+
+    /* Corazon de dedicatorias */
+
+    .corazon-amor {
+        max-width: 90vw;
+    }
+
+    /* Contador de boda */
+
+    .contador-boda {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+</style>
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi pequeña ❤️</title>
+</head>
+<!-- PANTALLA DE BIENVENIDA -->
+
+<div id="bienvenida" class="pantalla-bienvenida">
+
+    <div class="contenido-bienvenida">
+
+        <h1>❤️ Para el amor de mi vida ❤️</h1>
+
+        <h2>Mi princesa hermosa 💕</h2>
+
+        <p>
+            He creado este pequeño universo
+            para recordarte lo mucho que significas para mí.
+        </p>
+
+        <p>
+            Cada fotografía, cada canción y cada palabra
+            guardan un pedacito de nuestra historia.
+        </p>
+
+        <h2>💖 Te amo muchísimo 💖</h2>
+
+       <button class="boton-entrada" onclick="entrarPagina()">
+    ❤️ Entrar a nuestra historia ❤️
+</button>
+    </div>
+
+</div>
+
+<!-- VENTANA DE NUESTRO FUTURO -->
+
+<div id="ventanaFuturo" class="fondo-futuro">
+
+    <div class="tarjeta-futuro">
+
+        <h2>💑✨ Nuestro futuro juntos ❤️</h2>
+
+        <div class="sueno">
+            <h3>🏡 Nuestro hogar</h3>
+            <p>
+                Sueño con tener un hogar contigo,
+                donde nunca falten las risas,
+                los abrazos y el amor,tener un coche y de mascota un peluche,como va la cocina?.
+            </p>
+        </div>
+
+        <div class="sueno">
+            <h3>✈️ Nuestras aventuras</h3>
+            <p>
+                Quiero conocer lugares nuevos contigo.
+                En mis planes esta llevarte a Madrid y Barcelona ,mirar los partidos mas buenos juntos.Tambien ir a Argentina y otros paises confio en Dios que voy a poder,
+                vivir experiencias inolvidables,visitar muchas playas y turistear lo que mas se pueda.
+                y seguir creando recuerdos juntos.
+            </p>
+        </div>
+
+        <div class="sueno">
+            <h3>💍 Nuestra boda</h3>
+            <p>
+                Sueño con el día en que podamos mirarnos
+                a los ojos y prometernos compartir
+                nuestra vida juntos con una cancion inolvidable para siempre sin miedo a los demas y sin que nadie nos moleste.algun dia me vas hacer una maruchan en hilo y con una camisota mia
+            </p>
+        </div>
+
+        <p class="mensaje-final-futuro">
+            ❤️ No sé todo lo que nos espera,
+            pero quiero descubrirlo contigo. ❤️
+        </p>
+
+        <button class="boton-recuerdos" onclick="cerrarFuturo()">
+            ❤️ Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- VENTANA DEL REGALO -->
+
+<div id="ventanaRegalo" class="fondo-regalo">
+
+    <div class="tarjeta-regalo">
+
+        
+
+        <p id="instruccionRegalo">
+            Toca el regalo para descubrir tu sorpresa.
+        </p>
+
+        <button id="cajaRegalo"
+                class="caja-regalo"
+                onclick="descubrirRegalo()"
+                aria-label="Abrir regalo">
+            🎁
+        </button>
+
+        <div id="mensajeRegalo" style="display: none;">
+
+            <h2>❤️ Mi regalo eres tú ❤️</h2>
+
+            <p>
+                Mi amor, si pudiera regalarte algo
+                verdaderamente especial, te regalaría
+                la oportunidad de verte a través de mis ojos.
+            </p>
+
+            <p>
+                Así entenderías lo hermosa que eres para mí,
+                lo mucho que significas en mi vida
+                y lo feliz que me hace tenerte a mi lado.
+            </p>
+
+            <p>
+                No necesito un regalo perfecto,
+                porque la vida ya me regaló algo maravilloso:
+                tenerte a ti. ❤️
+            </p>
+
+        </div>
+
+        <button class="boton-recuerdos" onclick="cerrarRegalo()">
+            ❤️ Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- VENTANA DE LA ROSA -->
+
+<div id="ventanaRosa" class="fondo-rosa">
+
+    <div class="tarjeta-rosa">
+
+        <h2>🌹 Para mi flor más hermosa 🌹</h2>
+
+        <p id="instruccionRosa">
+            Toca la rosa, mi amor ❤️
+        </p>
+
+        <button class="rosa-virtual" onclick="mostrarDedicatoriaRosa()">
+            🌹
+        </button>
+
+        <div id="mensajeRosa" style="display: none;">
+
+            <h2>❤️ Mi "Rosa" favorita eres tú ❤️</h2>
+
+            <p>
+                Mi amor, si pudiera regalarte una rosa
+                por cada vez que pienso en ti,
+                tendría el jardín más hermoso del mundo.
+            </p>
+
+            <p>
+                Pero ninguna flor podría compararse
+                con la belleza de tu sonrisa,
+                la ternura de tus abrazos
+                y lo especial que eres para mí.
+            </p>
+
+            <p>
+                Esta rosa no se marchitará,
+                porque representa nuestro amor eterno
+                que quiero cuidar todos los días.
+            </p>
+
+            <h3>🌹 Te amo, mi gata hermosa ❤️</h3>
+
+        </div>
+
+        <button class="boton-recuerdos" onclick="cerrarRosa()">
+            ❤️ Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- VENTANA DE LA CUENTA REGRESIVA -->
+
+<div id="ventanaBoda" class="fondo-boda">
+
+    <div class="tarjeta-boda">
+
+        <h2>💍 Nuestra boda ❤️</h2>
+
+        <p>
+            Cada segundo que pasa es un segundo
+            menos para comenzar nuestro para siempre.
+        </p>
+
+        <div class="contador-boda">
+
+            <div class="tiempo-boda">
+                <span id="diasBoda">0</span>
+                <p>Días</p>
+            </div>
+
+            <div class="tiempo-boda">
+                <span id="horasBoda">0</span>
+                <p>Horas</p>
+            </div>
+
+            <div class="tiempo-boda">
+                <span id="minutosBoda">0</span>
+                <p>Minutos</p>
+            </div>
+
+            <div class="tiempo-boda">
+                <span id="segundosBoda">0</span>
+                <p>Segundos</p>
+            </div>
+
+        </div>
+
+        <p id="mensajeBoda">
+            ❤️ No importa cuánto falte,
+            porque sé que cada día de espera
+            valdrá la pena si es para estar contigo.
+        </p>
+
+        <button class="boton-recuerdos" onclick="cerrarContadorBoda()">
+            ❤️ Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+
+<body>
+
+    <h1>❤️ Para el amor de mi vida ❤️</h1>
+
+    <h2>Hola, mi princesa hermosa 💕</h2>
+
+    <p>
+        Esta página la estoy creando con mucho amor
+        especialmente para ti.
+    </p>
+
+    <p>
+        Si nuestra historia fuera una pelicula jamas quisiera que llegara a su final.
+    </p>
+
+   <button class="boton-recuerdos" onclick="mostrarMensaje()">
+    💌 Una sorpresa para ti ❤️
+</button>
+
+
+
+
+<!-- VISOR DE FOTOGRAFIAS -->
+
+<div id="visorFotos" class="visor-fotos">
+
+    <div class="contenido-visor">
+
+        <button class="cerrar-foto" onclick="cerrarFoto()">
+            ✕
+        </button>
+
+        <h2>❤️ Nuestros recuerdos ❤️</h2>
+
+        <img id="fotoGrande" src="" alt="Nuestro recuerdo especial">
+
+        <p id="dedicatoriaFoto"></p>
+
+        <div class="controles-fotos">
+
+            <button class="boton-recuerdos" onclick="fotoAnterior()">
+                ❮ Anterior
+            </button>
+
+            <button class="boton-recuerdos" onclick="fotoSiguiente()">
+                Siguiente ❯
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+    
+ 
+   
+
+   <script>
+    // FECHA DE NUESTRA BODA
+// Formato: año, mes - 1, día, hora, minuto
+
+const fechaBoda = new Date(2030, 5, 23, 16, 0, 0);
+
+// ABRIR EL CONTADOR
+
+function abrirContadorBoda() {
+
+    document.getElementById("ventanaBoda").style.display = "flex";
+
+    actualizarContadorBoda();
+}
+
+// CERRAR EL CONTADOR
+
+function cerrarContadorBoda() {
+
+    document.getElementById("ventanaBoda").style.display = "none";
+
+}
+
+// ACTUALIZAR EL TIEMPO
+
+function actualizarContadorBoda() {
+
+    const ahora = new Date();
+
+    const diferencia = fechaBoda.getTime() - ahora.getTime();
+
+    if (diferencia <= 0) {
+
+        document.getElementById("diasBoda").textContent = "0";
+        document.getElementById("horasBoda").textContent = "0";
+        document.getElementById("minutosBoda").textContent = "0";
+        document.getElementById("segundosBoda").textContent = "0";
+
+        document.getElementById("mensajeBoda").textContent =
+            "💍 ¡Llegó el día de nuestro para siempre! ❤️";
+
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+    const horas = Math.floor(
+        (diferencia / (1000 * 60 * 60)) % 24
+    );
+
+    const minutos = Math.floor(
+        (diferencia / (1000 * 60)) % 60
+    );
+
+    const segundos = Math.floor(
+        (diferencia / 1000) % 60
+    );
+
+    document.getElementById("diasBoda").textContent = dias;
+    document.getElementById("horasBoda").textContent = horas;
+    document.getElementById("minutosBoda").textContent = minutos;
+    document.getElementById("segundosBoda").textContent = segundos;
+}
+
+// ACTUALIZAR CADA SEGUNDO
+
+setInterval(actualizarContadorBoda, 1000);
+    // ABRIR LA VENTANA DE LA ROSA
+
+function abrirRosa() {
+
+    document.getElementById("ventanaRosa").style.display = "flex";
+
+    document.getElementById("mensajeRosa").style.display = "none";
+
+    document.getElementById("instruccionRosa").style.display = "block";
+
+}
+
+// MOSTRAR DEDICATORIA
+
+function mostrarDedicatoriaRosa() {
+
+    document.getElementById("mensajeRosa").style.display = "block";
+
+    document.getElementById("instruccionRosa").style.display = "none";
+
+}
+
+// CERRAR LA ROSA
+
+function cerrarRosa() {
+
+    document.getElementById("ventanaRosa").style.display = "none";
+
+}
+
+
+// ABRIR NUESTRO FUTURO
+
+function abrirFuturo() {
+
+    document.getElementById("ventanaFuturo").style.display = "flex";
+
+}
+
+// CERRAR NUESTRO FUTURO
+
+function cerrarFuturo() {
+
+    document.getElementById("ventanaFuturo").style.display = "none";
+
+}
+
+
+
+    // ALBUM DE NUESTROS RECUERDOS
+
+let fotoActual = 0;
+
+// Nuestras 12 fotografias
+const fotosAlbum = [
+    "foto1.jpeg",
+    "foto2.jpeg",
+    "foto3.jpeg",
+    "foto4.jpeg",
+    "foto5.jpeg",
+    "foto6.jpeg",
+    "foto7.jpeg",
+    "foto8.jpeg",
+    "foto9.jpeg",
+    "foto10.jpeg",
+    "foto11.jpeg",
+    "foto12.jpeg"
+];
+
+// Dedicatorias para cada fotografia
+const dedicatoriasFotos = [
+    "❤️ El dia que nos preumimos.",
+    "💕 El comienzo de nuestra historia.",
+    "💖 Ese dia nos miramos demasiados lindos.",
+    "🌹 Cuando saliamos mas.",
+    "💗 Desde siempre tan juntos.",
+    "💘 Que bonita te veias.",
+    "❤️ De nuestras primeras fotos agarraditos.",
+    "💕 El dia que nos tattoamos.",
+    "💖 Pompeado y vos con tu pelo jaja.",
+    "🌹 La primer foto que recuerdo juntos.",
+    "💗 Esas cejas todo que ver mami.",
+    "💍 Que bien te queda ese traje cuando estas cerca mio."
+];
+
+// Abrir una fotografia
+function abrirFoto(numero) {
+
+    fotoActual = numero;
+
+    mostrarFoto();
+
+    document.getElementById("visorFotos").style.display = "flex";
+}
+
+// Mostrar fotografia y dedicatoria
+function mostrarFoto() {
+
+    document.getElementById("fotoGrande").src =
+        fotosAlbum[fotoActual];
+
+    document.getElementById("dedicatoriaFoto").textContent =
+        dedicatoriasFotos[fotoActual];
+}
+
+// Siguiente fotografia
+function fotoSiguiente() {
+
+    fotoActual = (fotoActual + 1) % fotosAlbum.length;
+
+    mostrarFoto();
+}
+
+// Fotografia anterior
+function fotoAnterior() {
+
+    fotoActual =
+        (fotoActual - 1 + fotosAlbum.length) % fotosAlbum.length;
+
+    mostrarFoto();
+}
+
+// Cerrar fotografia
+function cerrarFoto() {
+
+    document.getElementById("visorFotos").style.display = "none";
+}
+
+    // NUESTRAS DEDICATORIAS
+
+const razones = [
+    "❤️ Porque tu sonrisa alegra mis días.",
+    "💕 Porque contigo puedo ser yo mismo.",
+    "💖 Porque me haces feliz.",
+    "🌹 Porque amo escuchar tu voz.",
+    "💗 Porque eres mi persona favorita.",
+    "💘 Porque sueño viajar a españa contigo.",
+    "❤️ Porque contigo se detiene el tiempo.",
+    "💕 Porque me encanta tu forma de ser.",
+    "💖 Por tus lindos ojitos.",
+    "🌹 Por tu hermosa cinturita.",
+    "💗 Porque apareces en mis sueños mas bonitos.",
+    "💘 Porque me hiciste sentir de todo.",
+    "❤️ Por tus hermosos colochitos.",
+    "💕 Porque eres mi familia.",
+    "💖 Porque eres una bendición en mi vida.",
+    "🌹 Porque me imagino nuestro futuro juntos.",
+    "💗 Porque quiero estar contigo en las buenas y en las malas.",
+    "💘 Porque cada canción romántica me recuerda a ti.",
+    "❤️ Porque amo tus manitas.",
+    "💕 Porque simplemente eres tú, y eso es suficiente.",
+    "💖 porque seras mi futura esposa." ,
+
+];
+
+let razonesPendientes = [];
+
+function abrirRazones() {
+    document.getElementById("ventanaRazones").style.display = "flex";
+    otraRazon();
+}
+
+function otraRazon() {
+
+    if (razonesPendientes.length === 0) {
+        razonesPendientes = [...razones];
+    }
+
+    let numero = Math.floor(
+        Math.random() * razonesPendientes.length
+    );
+
+    let razonElegida = razonesPendientes.splice(numero, 1)[0];
+
+    document.getElementById("textoRazon").textContent =
+        razonElegida;
+}
+
+function cerrarRazones() {
+    document.getElementById("ventanaRazones").style.display = "none";
+}
+
+    // FUNCIÓN PARA ENTRAR A NUESTRA HISTORIA
+
+function entrarPagina() {
+
+    let bienvenida = document.getElementById("bienvenida");
+
+    bienvenida.style.display = "none";
+
+}
+
+        function mostrarRecuerdos() {
+    let fotos = document.getElementById("recuerdos");
+
+    if (fotos.style.display === "none") {
+        fotos.style.display = "flex";
+    } else {
+        fotos.style.display = "none";
+    }
+}
+        function mostrarMensaje() {
+            alert("Te amo muchísimo, mi chica bicholovers ❤️");
+        }
+// GUARDAR LA CANCION SELECCIONADA
+let cancionSeleccionada = null;
+
+// DEDICATORIAS ORIGINALES
+let frases = {
+    1: "❤️ El que nunca olvida tu cumpleaños.",
+    2: "💕 Para vos mejor jaja.",
+    3: "💖 Y por primera vez tocandonos.",
+    4: "🌹 Te prometi que siempre seria tu amigo.",
+    5: "💗 Es mas facil llegar al sol que a tu 💗",
+    6: "💘 Nunca habrá nadie mas.",
+    7: "❤️ Vamos a tener la mas mentada de las bodas.",
+    8: "💞 Que más decir es literalmente nuestra canción."
+};
+
+// FUNCION GENERAL PARA REPRODUCIR Y PAUSAR
+function controlarCancion(id, archivo, dedicatoria) {
+
+    let reproductor = document.getElementById("reproductor");
+
+    // SI PRESIONAMOS LA MISMA CANCION
+    if (cancionSeleccionada === id) {
+
+        if (reproductor.paused) {
+
+            reproductor.play().catch(error => {
+                console.error("Error al continuar:", error);
+            });
+
+        } else {
+
+            reproductor.pause();
+
+        }
+
+        return;
+    }
+
+    // SI SELECCIONAMOS OTRA CANCION
+    reproductor.pause();
+
+    cancionSeleccionada = id;
+
+    reproductor.src = archivo;
+
+    reproductor.load();
+
+    reproductor.play().catch(error => {
+        console.error("Error:", error);
+        alert("No se pudo reproducir la canción.");
+    });
+
+    // MOSTRAR DEDICATORIA
+    document.getElementById("cancionActual").textContent =
+        dedicatoria;
+}
+
+
+// CANCIONES DEL 1 AL 8
+function reproducir(numero) {
+
+    controlarCancion(
+        numero,
+        "cancion" + numero + ".mp3",
+        frases[numero]
+    );
+
+}
+
+
+// CANCION TAKE ME BREATH AWAY
+function reproducirTake() {
+
+    controlarCancion(
+        "take",
+        "take me breath away.mp3",
+        "🎵 No podia escucharla y no pensarte 🎵"
+    );
+
+}
+
+
+// CANCION DE NUESTRA BODA
+function reproducirBoda() {
+
+    controlarCancion(
+        "boda",
+        "nuestra-boda.mp3",
+        "💍 Espero mucho este momento ❤️"
+    );
+
+}
+
+// Pausar o continuar
+
+function pausarMusica() {
+
+    if (reproductor.paused) {
+
+        if (reproductor.getAttribute("src")) {
+            reproductor.play();
+        }
+
+    } else {
+
+        reproductor.pause();
+
+    }
+}
+
+// ABRIR VENTANA DEL REGALO
+
+function abrirRegalo() {
+
+    document.getElementById("ventanaRegalo").style.display = "flex";
+
+    document.getElementById("cajaRegalo").style.display = "block";
+
+    document.getElementById("instruccionRegalo").style.display = "block";
+
+    document.getElementById("mensajeRegalo").style.display = "none";
+
+}
+
+// DESCUBRIR LA SORPRESA
+
+function descubrirRegalo() {
+
+    document.getElementById("cajaRegalo").style.display = "none";
+
+    document.getElementById("instruccionRegalo").style.display = "none";
+
+    document.getElementById("mensajeRegalo").style.display = "block";
+
+}
+
+// CERRAR EL REGALO
+
+function cerrarRegalo() {
+
+    document.getElementById("ventanaRegalo").style.display = "none";
+
+}
+
+
+    </script>
+
+<!-- BOTÓN DE NUESTROS RECUERDOS -->
+
+<button class="boton-recuerdos" onclick="mostrarRecuerdos()">
+    📸 Nuestros momentos especiales ❤️
+</button>
+
+<!-- GALERÍA OCULTA -->
+
+<div class="galeria" id="recuerdos" style="display: none;">
+<img src="foto1.jpeg" onclick="abrirFoto(0)" alt="Recuerdo 1">
+
+<img src="foto2.jpeg" onclick="abrirFoto(1)" alt="Recuerdo 2">
+
+<img src="foto3.jpeg" onclick="abrirFoto(2)" alt="Recuerdo 3">
+
+<img src="foto4.jpeg" onclick="abrirFoto(3)" alt="Recuerdo 4">
+
+<img src="foto5.jpeg" onclick="abrirFoto(4)" alt="Recuerdo 5">
+
+<img src="foto6.jpeg" onclick="abrirFoto(5)" alt="Recuerdo 6">
+
+<img src="foto7.jpeg" onclick="abrirFoto(6)" alt="Recuerdo 7">
+
+<img src="foto8.jpeg" onclick="abrirFoto(7)" alt="Recuerdo 8">
+
+<img src="foto9.jpeg" onclick="abrirFoto(8)" alt="Recuerdo 9">
+
+<img src="foto10.jpeg" onclick="abrirFoto(9)" alt="Recuerdo 10">
+
+<img src="foto11.jpeg" onclick="abrirFoto(10)" alt="Recuerdo 11">
+
+<img src="foto12.jpeg" onclick="abrirFoto(11)" alt="Recuerdo 12">
+
+</div>
+
+<div class="titulo-canciones">
+
+    <h2>🎵 Las canciones de nuestro camino ❤️</h2>
+
+    <p>💕 Las que han estado en nuestro viaje 💕</p>
+
+</div>
+
+<div class="playlist">
+
+    <button class="boton-recuerdos" onclick="reproducir(1)">
+        ❤️ Tu Jardin con Enanitos
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(2)">
+        ❤️ Hey
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(3)">
+        ❤️ Completamente Enamorados
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(4)">
+        ❤️ Umbrella
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(5)">
+        ❤️ Rayando el Sol
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(6)">
+        ❤️ No Hay Nadie Mas
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(7)">
+        ❤️ Voy A Conquistarte
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducir(8)">
+        ❤️ Perfecta
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducirTake()">
+        ❤️ Take me breath away
+    </button>
+
+    <button class="boton-recuerdos" onclick="reproducirBoda()">
+        💍 La canción de nuestra boda ❤️
+    </button>
+
+</div>
+
+<h3 id="cancionActual">🎵 Elige una canción ❤️</h3>
+
+<audio id="reproductor"></audio>
+
+<!-- SECCION DE DEDICATORIAS -->
+
+<section class="seccion-dedicatorias">
+
+    <h2>💌 Algo especial para ti ❤️</h2>
+
+
+    <button class="boton-recuerdos" onclick="abrirRazones()">
+        💖 Descubre por qué te amo 💖
+    </button>
+
+
+</section>
+
+<!-- NUESTRO FUTURO JUNTOS -->
+
+<section class="seccion-futuro">
+
+    <h2>💍 Nuestro futuro juntos ❤️</h2>
+
+    <p>
+        Porque lo más bonito de nuestra historia
+        todavía está por venir.
+    </p>
+
+    <button class="boton-recuerdos" onclick="abrirFuturo()">
+        💕 Descubre nuestros sueños
+    </button>
+
+
+    
+</section>
+
+<!-- REGALO SECRETO -->
+
+<section class="seccion-regalo">
+
+    <h2>🎁 Una sorpresa especial ❤️</h2>
+
+    <p>
+        Hay algo que quiero regalarte,
+        pero primero tienes que descubrirlo.
+    </p>
+
+    <button class="boton-recuerdos" onclick="abrirRegalo()">
+        🎁 Tengo algo para ti ❤️
+    </button>
+
+    <!-- SECCION DE NUESTRA ROSA -->
+
+<section class="seccion-rosa">
+
+    <h2>🌹 Una rosa para ti ❤️</h2>
+
+    <p>
+        Hay flores que son hermosas,
+        pero ninguna se compara contigo.
+    </p>
+
+    <button class="boton-recuerdos" onclick="abrirRosa()">
+        🌹 Tengo una flor para ti ❤️
+    </button>
+
+</section>
+
+<!-- CUENTA REGRESIVA PARA NUESTRA BODA -->
+
+<section class="seccion-boda">
+
+    <h2>💍 Nuestro para siempre ❤️</h2>
+
+    <p>
+        Cada día que pasa estamos más cerca
+        de uno de los momentos más hermosos
+        de nuestra historia.
+    </p>
+
+    <button class="boton-recuerdos" onclick="abrirContadorBoda()">
+        💍 El día de nuestro para siempre ❤️
+    </button>
+
+</section>
+
+
+
+</section>
+
+
+<div class="galeria" id="recuerdos" style="display: none;">
+
+    <img src="foto1.jpeg" alt="Nuestro primer recuerdo">
+
+    <img src="foto2.jpeg" alt="Nuestro segundo recuerdo">
+
+    <img src="foto3.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto4.jpeg" alt="Nuestro cuarto recuerdo">
+
+    <img src="foto5.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto6.jpeg" alt="Nuestro tercer recuerdo">
+    
+    <img src="foto7.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto8.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto9.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto10.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto11.jpeg" alt="Nuestro tercer recuerdo">
+
+    <img src="foto12.jpeg" alt="Nuestro tercer recuerdo">
+
+
+    
+
+</div>
+
+
+
+<!-- VENTANA ROMANTICA -->
+
+<div id="ventanaRazones" class="fondo-razones">
+
+    <div class="contenido-corazon">
+
+        <div class="corazon-amor">
+
+            <div class="texto-corazon">
+
+                <h2>❤️ mi bebe ❤️</h2>
+
+                <p id="textoRazon">
+                    Tengo tantas razones para amarte...
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="botones-corazon">
+
+            <button class="boton-recuerdos" onclick="otraRazon()">
+                💕 Otra razón
+            </button>
+
+            <button class="boton-recuerdos" onclick="cerrarRazones()">
+                ❤️ Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+</body>
+</html>
